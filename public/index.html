@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Agenda Política Oficial</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="img/logo.jpg" alt="Logo" class="logo-img">
+            <div class="logo-texto">AGENDA POLÍTICA</div>
+        </div>
+        <ul class="menu">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="#galeria-seccion">Galería</a></li>
+            <li><a href="#blog-seccion">Blog</a></li>
+            <li><a href="#contacto-seccion">Contacto</a></li>
+            <li><a href="admin.html">Admin Noticias</a></li>
+        </ul>
+    </nav>
+
+    <main class="hero">
+        <div class="contenido-izq">
+            <h1>Agenda Política Oficial</h1>
+            <p class="eslogan">"Con la verdad para el pueblo"</p>
+            <p>Sintoniza nuestro programa radial para estar al tanto de la realidad nacional con objetividad y
+                compromiso.</p>
+            <button class="btn-principal" id="btn-en-vivo">Escuchar en Vivo <span class="dot-live"></span></button>
+        </div>
+        <div class="contenido-der">
+            <img src="img/cavina.jpg" alt="Cabina de Radio" class="img-hero" id="imagen">
+        </div>
+    </main>
+
+    <div class="divisor-seccion">
+        <h2 class="titulo-seccion">Últimas Noticias</h2>
+    </div>
+
+    <section class="galeria-noticias" id="contenedor-noticias">
+        <p style="text-align:center; width:100%;">Cargando últimas noticias...</p>
+    </section>
+
+    <section id="galeria-seccion" class="contenido-pagina bg-bloque-blanco">
+        <div class="divisor-seccion">
+            <h2 class="titulo-seccion">Galería Fotográfica</h2>
+        </div>
+        <div class="grid-fotos">
+            <div class="libro-item">
+                <div class="libro-interno">
+                    <img src="img/cavina.jpg" alt="Cabina de Radio" class="libro-cara libro-frente">
+                    <img src="img/entrevista.jpg" alt="Entrevistas Oficiales" class="libro-cara libro-atras">
+                </div>
+            </div>
+
+            <div class="libro-item">
+                <div class="libro-interno">
+                    <img src="img/comunidad.jpg" alt="Trabajo en Comunidad" class="libro-cara libro-frente">
+                    <img src="img/evento.jpg" alt="Eventos Especiales" class="libro-cara libro-atras">
+                </div>
+            </div>
+
+            <div class="libro-item">
+                <div class="libro-interno">
+                    <img src="img/entrevista.jpg" alt="Entrevistas Oficiales" class="libro-cara libro-frente">
+                    <img src="img/cavina.jpg" alt="Cabina de Radio" class="libro-cara libro-atras">
+                </div>
+            </div>
+
+            <div class="libro-item">
+                <div class="libro-interno">
+                    <img src="img/evento.jpg" alt="Eventos Especiales" class="libro-cara libro-frente">
+                    <img src="img/comunidad.jpg" alt="Trabajo en Comunidad" class="libro-cara libro-atras">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog-seccion" class="contenido-pagina bg-bloque-blanco">
+        <div class="divisor-seccion">
+            <h2 class="titulo-seccion">Opinión y Análisis</h2>
+        </div>
+        <article class="post-blog">
+            <h3>¿Hacia dónde va la política regional?</h3>
+            <p>Un breve resumen de las tendencias políticas en el corazón de nuestras comunidades...</p>
+            <a href="#" class="leer-mas">Leer artículo completo</a>
+        </article>
+    </section>
+
+    <section id="contacto-seccion" class="contenido-pagina bg-bloque-blanco">
+        <div class="divisor-seccion">
+            <h2 class="titulo-seccion">Contacto</h2>
+        </div>
+        <form class="formulario-contacto" id="form-contacto">
+            <input type="text" placeholder="Tu Nombre Completo" required class="input-form">
+            <input type="email" placeholder="Tu Correo Electrónico" required class="input-form">
+            <textarea placeholder="Escribe tu mensaje o consulta aquí..." rows="5" required
+                class="input-form"></textarea>
+            <button type="submit" class="btn-principal">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <section class="seccion-compromiso-premium">
+        <div class="compromiso-contenedor">
+            <div class="compromiso-texto">
+                <h2>COMPROMISO CON ANTA</h2>
+                <p class="frase-destacada">"La verdad no se negocia, se entrega de frente al pueblo."</p>
+                <p class="firma">Agenda Política: Tu voz, tu verdad.</p>
+            </div>
+            <div class="iconos-redes">
+                <a href="https://www.facebook.com/profile.php?id=100091529673764" target="_blank"
+                    class="social-box fb-box">
+                    <img src="img/facebook.png" alt="FB">
+                </a>
+                <a href="https://wa.me/51959247292" target="_blank" class="social-box wa-box">
+                    <img src="img/whatsapp.png" alt="WS">
+                </a>
+                <a href="https://tiktok.com/@tu_usuario" target="_blank" class="social-box tk-box">
+                    <img src="img/tik tok.png" alt="TK">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/51959247292" target="_blank" class="whatsapp-flotante">
+        <img src="img/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

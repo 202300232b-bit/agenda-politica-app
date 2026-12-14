@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Noticias (CRUD) - Agenda Política</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="img/logo.jpg" alt="Logo" class="logo-img">
+            <div class="logo-texto">PANEL ADMIN</div>
+        </div>
+        <ul class="menu" style="display:flex;">
+            <li><a href="index.html">← Volver a la App</a></li>
+            <li><button id="btn-logout" class="btn-eliminar btn-accion" style="display:none;">Cerrar Sesión</button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Vista 1: Login Administrador -->
+    <div class="admin-card" id="vista-login" style="max-width: 440px;">
+        <h2 style="color:#008f39; text-align:center; margin-bottom:15px;">Acceso Periodista / Admin</h2>
+        <form id="form-login" class="formulario-contacto">
+            <input type="email" id="login-email" placeholder="Correo electrónico" required class="input-form">
+            <input type="password" id="login-password" placeholder="Contraseña" required class="input-form">
+            <button type="submit" class="btn-principal" style="width:100%;">Ingresar al Panel</button>
+            <p id="error-login" style="color:#dc3545; text-align:center; font-weight:bold;"></p>
+        </form>
+    </div>
+
+    <!-- Vista 2: Panel CRUD Protegido -->
+    <div class="admin-card" id="vista-panel" style="display:none;">
+        <h2 style="color:#008f39; margin-bottom:15px;" id="titulo-form-crud">Publicar Nueva Noticia</h2>
+        <form id="form-noticia" class="formulario-contacto" style="max-width:100%;">
+            <input type="hidden" id="noticia-id">
+            <input type="text" id="noticia-titulo" placeholder="Título de la Noticia" required class="input-form">
+            <select id="noticia-categoria" required class="input-form">
+                <option value="">Selecciona una Categoría...</option>
+                <option value="Política">Política</option>
+                <option value="Economía">Economía</option>
+                <option value="Comunidades">Comunidades</option>
+                <option value="Entrevista">Entrevista</option>
+                <option value="Legislación">Legislación</option>
+                <option value="Cultura">Cultura</option>
+                <option value="Salud">Salud</option>
+            </select>
+            <select id="noticia-imagen" class="input-form">
+                <option value="img/entrevista.jpg">Imagen: Entrevista en Estudio</option>
+                <option value="img/comunidad.jpg">Imagen: Trabajo en Comunidades</option>
+                <option value="img/cavina.jpg">Imagen: Cabina de Radio</option>
+                <option value="img/evento.jpg">Imagen: Evento Regional</option>
+            </select>
+            <textarea id="noticia-descripcion" placeholder="Cuerpo completo de la noticia..." rows="4" required
+                class="input-form"></textarea>
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-principal" id="btn-guardar-noticia" style="flex:1;">Publicar
+                    Noticia</button>
+                <button type="button" class="btn-eliminar btn-accion" id="btn-cancelar-edicion"
+                    style="display:none; border-radius:50px; padding:0 20px;">Cancelar</button>
+            </div>
+        </form>
+
+        <h3 style="color:#008f39; margin-top:35px;">📰 Noticias Publicadas en Firebase</h3>
+        <div class="tabla-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-noticias-body">
+                    <tr>
+                        <td colspan="3" style="text-align:center;">Cargando datos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
