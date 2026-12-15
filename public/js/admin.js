@@ -1,14 +1,23 @@
 import { db, auth } from "./firebase-config.js";
-import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const vistaLogin = document.getElementById("vista-login");
 const vistaPanel = document.getElementById("vista-panel");
 const btnLogout = document.getElementById("btn-logout");
 
-// 1. Control de Sesión Firebase Auth
+// Configurar proveedor de Google para mostrar siempre el selector de cuentas
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+    prompt: "select_account"
+});
+
+// 1. Control de Sesión Firebase Auth (Acceso directo con Google)
 onAuthStateChanged(auth, (user) => {
+    const errorMsg = document.getElementById("error-login");
+
     if (user) {
+        if (errorMsg) errorMsg.textContent = "";
         vistaLogin.style.display = "none";
         vistaPanel.style.display = "block";
         btnLogout.style.display = "inline-block";
@@ -20,19 +29,25 @@ onAuthStateChanged(auth, (user) => {
     }
 });
 
-document.getElementById("form-login").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("login-email").value.trim();
-    const pass = document.getElementById("login-password").value;
+// Función para abrir el cuadro de cuentas de Gmail
+async function iniciarSesionConGoogle() {
     const errorMsg = document.getElementById("error-login");
-
     try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        errorMsg.textContent = "";
+        if (errorMsg) errorMsg.textContent = "";
+        await signInWithPopup(auth, provider);
     } catch (err) {
-        errorMsg.textContent = "Credenciales incorrectas o usuario no registrado en Firebase.";
+        console.error("Error Auth:", err);
+        if (errorMsg) {
+            errorMsg.textContent = "Haz clic en el botón para seleccionar tu cuenta de Google.";
+        }
     }
-});
+}
+
+// Conectar el botón de Google de admin.html
+const btnGoogle = document.getElementById("btn-google-login");
+if (btnGoogle) {
+    btnGoogle.addEventListener("click", iniciarSesionConGoogle);
+}
 
 btnLogout.addEventListener("click", () => signOut(auth));
 

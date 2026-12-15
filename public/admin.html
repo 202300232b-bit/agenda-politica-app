@@ -21,15 +21,20 @@
         </ul>
     </nav>
 
-    <!-- Vista 1: Login Administrador -->
-    <div class="admin-card" id="vista-login" style="max-width: 440px;">
-        <h2 style="color:#008f39; text-align:center; margin-bottom:15px;">Acceso Periodista / Admin</h2>
-        <form id="form-login" class="formulario-contacto">
-            <input type="email" id="login-email" placeholder="Correo electrónico" required class="input-form">
-            <input type="password" id="login-password" placeholder="Contraseña" required class="input-form">
-            <button type="submit" class="btn-principal" style="width:100%;">Ingresar al Panel</button>
-            <p id="error-login" style="color:#dc3545; text-align:center; font-weight:bold;"></p>
-        </form>
+    <!-- Vista 1: Login Administrador con Google -->
+    <div class="admin-card" id="vista-login" style="max-width: 440px; text-align: center;">
+        <h2 style="color:#008f39; margin-bottom:10px;">Acceso Periodista / Admin</h2>
+        <p style="color:#555; margin-bottom:25px; font-size: 15px;">
+            Selecciona tu cuenta de Google autorizada para ingresar al panel.
+        </p>
+
+        <button id="btn-google-login" type="button"
+            style="width: 100%; padding: 12px; font-size: 16px; font-weight: bold; cursor: pointer; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08);">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="22" alt="Google">
+            Continuar con Google
+        </button>
+
+        <p id="error-login" style="color:#dc3545; text-align:center; font-weight:bold; margin-top:15px;"></p>
     </div>
 
     <!-- Vista 2: Panel CRUD Protegido -->
